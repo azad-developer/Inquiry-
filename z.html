@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Web Solutions | Get Your Quote</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #050505; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .glow { position: fixed; width: 450px; height: 450px; filter: blur(130px); z-index: -1; opacity: 0.35; border-radius: 50%; }
+        .glow-1 { background: #3b82f6; top: -10%; left: -10%; animation: float 10s infinite alternate; }
+        .glow-2 { background: #8b5cf6; bottom: -10%; right: -10%; animation: float 15s infinite alternate-reverse; }
+        @keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(80px, 40px); } }
+        .glass-container { background: rgba(15, 15, 15, 0.75); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9); }
+        .input-style { background: rgba(255, 255, 255, 0.04) !important; border: 1px solid rgba(255, 255, 255, 0.1) !important; color: white !important; }
+        .input-style:focus { border-color: #3b82f6 !important; box-shadow: 0 0 15px rgba(59, 130, 246, 0.25); }
+        .btn-premium { background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); transition: all 0.4s ease; }
+        .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <div class="w-full max-w-xl">
+        <div id="main-card" class="glass-container p-8 md:p-12 rounded-[3rem] relative">
+            
+            <div id="form-header" class="text-center mb-10 text-white">
+                <span class="px-4 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-bold uppercase tracking-widest mb-4 inline-block">Free Strategy Call</span>
+                <h1 class="text-4xl font-extrabold mb-3">Grow Your <span class="text-blue-500">Brand</span></h1>
+                <p class="text-gray-400">Details bharein, hum aapse jald hi baat karenge.</p>
+            </div>
+
+            <form id="leadForm" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="name" required placeholder="Aapka Naam" class="input-style w-full px-5 py-4 rounded-2xl outline-none">
+                    <input type="tel" name="phone" required placeholder="WhatsApp No." class="input-style w-full px-5 py-4 rounded-2xl outline-none">
+                </div>
+
+                <select name="type" class="input-style w-full px-5 py-4 rounded-2xl outline-none cursor-pointer appearance-none">
+                    <option value="New Website" class="bg-black">New Website</option>
+                    <option value="Redesign" class="bg-black">Website Redesign</option>
+                    <option value="Ecommerce" class="bg-black">E-commerce Store</option>
+                </select>
+
+                <textarea name="message" rows="3" placeholder="Aapka Business kya karta hai?" class="input-style w-full px-5 py-4 rounded-2xl outline-none resize-none"></textarea>
+
+                <button type="submit" id="submitBtn" class="btn-premium w-full text-white font-bold py-5 rounded-2xl text-lg uppercase tracking-widest">
+                    GET FREE QUOTE
+                </button>
+            </form>
+
+            <div id="success-screen" class="hidden text-center py-12">
+                <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <span class="text-4xl text-blue-500 font-bold">✓</span>
+                </div>
+                <h2 class="text-3xl font-bold text-white mb-2">Thank You!</h2>
+                <p class="text-blue-400 font-semibold italic text-lg">"We will connect with you soon!"</p>
+                <button onclick="location.reload()" class="mt-8 text-gray-500 text-sm underline">Send another</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // merged with your Web App URL
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbygacaCZLsy86ElESDBOpVWqOXeaRT0IakIyxP_yM9Y-wN16D4YdH_1boODbZ3Lx8O4-w/exec';
+        const form = document.getElementById('leadForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = "Sending...";
+
+            fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+                .then(response => {
+                    document.getElementById('form-header').classList.add('hidden');
+                    form.classList.add('hidden');
+                    document.getElementById('success-screen').classList.remove('hidden');
+                })
+                .catch(error => {
+                    alert('Error! Please try again.', error.message);
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = "GET FREE QUOTE";
+                });
+        });
+    </script>
+</body>
+</html>
